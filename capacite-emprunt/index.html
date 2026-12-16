@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calcul de capacité d’emprunt immobilier 2026 (gratuit) — Vizimmo</title>
+<meta name="description" content="Combien pouvez-vous emprunter ? Calculez gratuitement votre capacité d’emprunt et le prix maximum du bien selon la règle des 35 % (HCSF 2026), loyers compris pour un investissement locatif.">
+<link rel="canonical" href="https://vizimmo.fr/capacite-emprunt/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" href="/assets/icon.png">
+<link rel="stylesheet" href="/assets/site.css?v=a8d72649">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vizimmo">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Calcul de capacité d’emprunt immobilier 2026 (gratuit) — Vizimmo">
+<meta property="og:description" content="Combien pouvez-vous emprunter ? Calculez gratuitement votre capacité d’emprunt et le prix maximum du bien selon la règle des 35 % (HCSF 2026), loyers compris pour un investissement locatif.">
+<meta property="og:url" content="https://vizimmo.fr/capacite-emprunt/">
+<meta property="og:image" content="https://vizimmo.fr/assets/vizimmo-presentation.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/simulateur.css?v=b6a07a66">
+<style>.cap-warnings{margin:12px 0 0;padding-left:18px;color:var(--muted);font-size:14px}.cap-warnings:empty{display:none}</style>
+<script type="module" src="/assets/capacite.js?v=ca6d032e"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Calculateur de capacité d’emprunt Vizimmo","url":"https://vizimmo.fr/capacite-emprunt/","applicationCategory":"FinanceApplication","operatingSystem":"Tous (navigateur web)","inLanguage":"fr","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Quel est le taux d’endettement maximum en 2026 ?","acceptedAnswer":{"@type":"Answer","text":"35 % des revenus nets, assurance emprunteur comprise, selon la norme du Haut Conseil de stabilité financière (HCSF). Les banques peuvent y déroger pour une petite partie de leurs dossiers, en priorité les résidences principales."}},{"@type":"Question","name":"Les loyers sont-ils pris en compte dans la capacité d’emprunt ?","acceptedAnswer":{"@type":"Answer","text":"Oui. Les loyers déjà perçus et le loyer attendu du bien à acheter sont généralement retenus à 70 %, pour tenir compte de la vacance et des charges."}},{"@type":"Question","name":"Quelle durée de crédit choisir ?","acceptedAnswer":{"@type":"Answer","text":"La durée maximale est de 25 ans (27 ans pour un achat avec gros travaux). Une durée plus longue augmente le montant empruntable mais aussi le coût total des intérêts."}},{"@type":"Question","name":"Faut-il un apport ?","acceptedAnswer":{"@type":"Answer","text":"La plupart des banques demandent au moins de quoi payer les frais de notaire, soit environ 8 % du prix dans l’ancien. Un apport plus important améliore souvent le taux obtenu."}}]}</script>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="/"><img src="/assets/icon.png" alt="" width="32" height="32"><span>Vizimmo</span></a>
+    <nav><a href="/simulateur-rentabilite-locative/">Simulateur</a><a href="/articles/">Articles</a><a href="/#story">Fonctionnalités</a><a href="/#tarifs">Tarifs</a><a href="/#faq">FAQ</a></nav>
+  </div>
+</header>
+<main class="sim-page">
+<div class="sim">
+  <p class="sim-eyebrow">Calculateur gratuit · Sans inscription</p>
+  <h1>Calcul de capacité d’emprunt immobilier</h1>
+  <p class="sim-lead">Revenus, crédits en cours, loyer du futur bien : estimez combien la banque peut vous prêter et le prix maximum du bien, selon la règle des 35 % d’endettement en vigueur en 2026. Les calculs sont ceux de l’application Vizimmo.</p>
+
+  <div class="sim-grid">
+    <form id="cap-form" class="sim-card" novalidate>
+      <fieldset>
+        <legend>Vos revenus</legend>
+        <label>Revenus nets du foyer (€ / mois, avant impôt)<input name="income" inputmode="decimal" value="3 000" required></label>
+        <label>Autres revenus stables (€ / mois)<input name="other" inputmode="decimal" value="0"></label>
+        <label>Loyers déjà perçus (€ / mois)<input name="rents" inputmode="decimal" value="0"></label>
+        <label>Crédits en cours (mensualités, € / mois)<input name="loans" inputmode="decimal" value="0"></label>
+      </fieldset>
+      <fieldset>
+        <legend>Le projet</legend>
+        <label>Loyer attendu si investissement locatif (€ / mois)<input name="planned" inputmode="decimal" value="0" placeholder="0 pour une résidence principale"></label>
+        <label>Apport (€)<input name="down" inputmode="decimal" value="20 000"></label>
+        <label>État du bien
+          <select name="condition">
+            <option value="old" selected>Ancien (notaire ≈ 8 %)</option>
+            <option value="new">Neuf (notaire ≈ 2,5 %)</option>
+          </select>
+        </label>
+        <label>Taux du crédit (%)<input name="rate" inputmode="decimal" value="3,5"></label>
+        <label>Durée (années)<input name="years" inputmode="numeric" value="25"></label>
+      </fieldset>
+      <button type="submit" class="sim-submit">Calculer</button>
+    </form>
+
+    <section id="cap-results" class="sim-card sim-results" data-state="empty" aria-live="polite">
+      <p class="sim-empty">Renseignez au moins vos revenus nets mensuels.</p>
+      <div class="sim-ready">
+        <h2>Résultat</h2>
+        <div class="sim-kpis">
+          <div><span class="k">Montant empruntable</span><strong id="c-loan">–</strong></div>
+          <div><span class="k">Mensualité maximum</span><strong id="c-payment">–</strong></div>
+          <div class="wide"><span class="k">Prix maximum du bien</span><strong id="c-price">–</strong><span class="n">frais de notaire et de banque payés</span></div>
+        </div>
+        <table class="sim-table">
+          <tr><th>Revenus retenus par la banque</th><td id="c-retained"></td></tr>
+          <tr><th>Taux d’endettement après le crédit</th><td id="c-ratio"></td></tr>
+          <tr><th>Budget total (prêt + apport)</th><td id="c-budget"></td></tr>
+          <tr><th>dont frais de notaire estimés</th><td id="c-notary"></td></tr>
+          <tr><th>Reste à vivre après crédits</th><td id="c-rest"></td></tr>
+        </table>
+        <ul id="c-warnings" class="cap-warnings"></ul>
+
+        <div class="sim-app">
+          <p class="sim-app-title">Un bien en vue ? Analysez-le avec l’application</p>
+          <ul>
+            <li>La <strong>rentabilité</strong> et le <strong>cash-flow</strong> du bien, avant et après impôt</li>
+            <li>Le <strong>prix comparé aux ventes réelles</strong> du quartier (DVF)</li>
+            <li>Le <strong>loyer de marché</strong> et le DPE retrouvés à partir de l’adresse</li>
+          </ul>
+          <div class="sim-badges"><a href="https://apps.apple.com/fr/app/id6826540012"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.8-3.5.8-.7 0-1.8-.8-3-.8-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.6zM14.2 5.6c.6-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.1 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></svg>Télécharger sur l’App Store</a><a href="https://play.google.com/store/apps/details?id=fr.vizimmo.app"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M4.2 2.3c-.3.3-.5.8-.5 1.4v16.6c0 .6.2 1.1.5 1.4l.1.1 9.3-9.3v-.2L4.3 2.2l-.1.1zm12.5 12.6-3.1-3.1v-.2l3.1-3.1.1.1 3.7 2.1c1 .6 1 1.6 0 2.2l-3.7 2.1-.1-.1zm.1-.1L13.6 12l-9.4 9.7c.4.4.9.4 1.6.1l11-6.3M16.8 9.2 5.8 2.9c-.7-.4-1.2-.3-1.6.1l9.4 9.4 3.2-3.2z"/></svg>Disponible sur Google Play</a></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <article class="sim-guide">
+    <h2>Comment la banque calcule votre capacité d’emprunt ?</h2>
+    <p>Depuis 2022, les banques appliquent la norme du Haut Conseil de stabilité financière (HCSF) : <strong>vos mensualités de crédit, assurance comprise, ne doivent pas dépasser 35 % de vos revenus nets</strong>, et la durée du prêt est limitée à <strong>25 ans</strong> (27 ans pour un achat avec gros travaux).</p>
+
+    <h3>1. Les revenus retenus</h3>
+    <p>La banque additionne vos revenus nets stables (salaires, pensions, revenus non salariés lissés). Les loyers, déjà perçus ou attendus du bien à acheter, ne sont retenus qu’à <strong>70 %</strong> environ, pour couvrir la vacance et les charges.</p>
+
+    <h3>2. La mensualité maximum</h3>
+    <p><strong>Mensualité maximum = revenus retenus × 35 % − crédits en cours.</strong> Avec 3 000 € nets et aucun crédit, la mensualité ne peut pas dépasser 1 050 € par mois, assurance comprise.</p>
+
+    <h3>3. Le montant empruntable</h3>
+    <p>La mensualité maximum, le taux et la durée donnent le capital que vous pouvez emprunter. À 3,5 % sur 25 ans, 1 050 € par mois (assurance emprunteur de 0,30 % comprise) permettent d’emprunter environ 200 000 €. Un taux plus bas ou une durée plus longue augmentent ce montant.</p>
+
+    <h3>4. Le prix maximum du bien</h3>
+    <p>Le budget total (prêt + apport) doit aussi payer les frais de notaire (environ 8 % dans l’ancien, 2,5 % dans le neuf) et les frais de banque. Le prix maximum du bien est donc inférieur au budget total.</p>
+
+    <h2>Investissement locatif : le loyer augmente votre capacité</h2>
+    <p>Pour un achat locatif, la banque ajoute 70 % du loyer attendu à vos revenus. Un loyer de 700 € par mois augmente ainsi vos revenus retenus de 490 € et votre mensualité maximum d’environ 170 €. Vérifiez ensuite que le bien s’autofinance : c’est ce que mesure le <a href="/simulateur-rentabilite-locative/">simulateur de rentabilité locative</a>.</p>
+
+    <h2>Questions fréquentes</h2>
+        <details><summary>Quel est le taux d’endettement maximum en 2026 ?</summary><p>35 % des revenus nets, assurance emprunteur comprise, selon la norme du Haut Conseil de stabilité financière (HCSF). Les banques peuvent y déroger pour une petite partie de leurs dossiers, en priorité les résidences principales.</p></details>
+    <details><summary>Les loyers sont-ils pris en compte dans la capacité d’emprunt ?</summary><p>Oui. Les loyers déjà perçus et le loyer attendu du bien à acheter sont généralement retenus à 70 %, pour tenir compte de la vacance et des charges.</p></details>
+    <details><summary>Quelle durée de crédit choisir ?</summary><p>La durée maximale est de 25 ans (27 ans pour un achat avec gros travaux). Une durée plus longue augmente le montant empruntable mais aussi le coût total des intérêts.</p></details>
+    <details><summary>Faut-il un apport ?</summary><p>La plupart des banques demandent au moins de quoi payer les frais de notaire, soit environ 8 % du prix dans l’ancien. Un apport plus important améliore souvent le taux obtenu.</p></details>
+  </article>
+</div>
+
+</main>
+<footer>
+  <p>Vizimmo · <a href="mailto:contact@vizimmo.fr">contact@vizimmo.fr</a></p>
+  <p>Calculateurs gratuits : <a href="/simulateur-rentabilite-locative/">rentabilité locative</a> · <a href="/capacite-emprunt/">capacité d’emprunt</a></p>
+  <p><a href="/cgu/#mentions-legales">Mentions légales</a> · <a href="/cgu/">CGU</a> · <a href="/confidentialite/">Confidentialité</a> · <a href="/suppression-compte/">Supprimer mon compte</a></p>
+</footer>
+</body>
+</html>

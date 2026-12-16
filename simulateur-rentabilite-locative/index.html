@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulateur de rentabilité locative gratuit — Vizimmo</title>
+<meta name="description" content="Calculez gratuitement le rendement brut, le rendement net et le cash-flow de votre investissement locatif : prix, loyer, charges, crédit. Résultat immédiat, sans inscription.">
+<link rel="canonical" href="https://vizimmo.fr/simulateur-rentabilite-locative/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" href="/assets/icon.png">
+<link rel="stylesheet" href="/assets/site.css?v=a8d72649">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vizimmo">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Simulateur de rentabilité locative gratuit — Vizimmo">
+<meta property="og:description" content="Calculez gratuitement le rendement brut, le rendement net et le cash-flow de votre investissement locatif : prix, loyer, charges, crédit. Résultat immédiat, sans inscription.">
+<meta property="og:url" content="https://vizimmo.fr/simulateur-rentabilite-locative/">
+<meta property="og:image" content="https://vizimmo.fr/assets/vizimmo-presentation.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/simulateur.css?v=b6a07a66">
+<script type="module" src="/assets/simulateur.js?v=a00a7ad6"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Simulateur de rentabilité locative Vizimmo","url":"https://vizimmo.fr/simulateur-rentabilite-locative/","applicationCategory":"FinanceApplication","operatingSystem":"Tous (navigateur web)","inLanguage":"fr","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Ce simulateur de rentabilité locative est-il gratuit ?","acceptedAnswer":{"@type":"Answer","text":"Oui, sans inscription. Les calculs sont faits dans votre navigateur : aucune donnée n’est envoyée. Pour une analyse complète à partir d’une adresse (ventes du quartier, loyer de marché, DPE, fiscalité), utilisez l’application Vizimmo, gratuite sur iPhone et Android."}},{"@type":"Question","name":"Quelle différence entre rendement brut et rendement net ?","acceptedAnswer":{"@type":"Answer","text":"Le rendement brut divise le loyer annuel par le prix d’achat. Le rendement net retire les charges (taxe foncière, copropriété, assurance, entretien, vacance) et divise par le coût total, frais de notaire et travaux compris. C’est le net qui reflète ce que le bien rapporte vraiment."}},{"@type":"Question","name":"Quelles hypothèses le simulateur utilise-t-il ?","acceptedAnswer":{"@type":"Answer","text":"Frais de notaire de 8 % dans l’ancien et 2,5 % dans le neuf, un mois de vacance par an, 5 % des loyers pour l’entretien, 150 € par an d’assurance PNO, et à crédit une assurance emprunteur de 0,30 % par an et des frais de dossier et de garantie de 1,5 % du prêt. Le détail s’affiche sous le résultat."}},{"@type":"Question","name":"Le cash-flow affiché tient-il compte des impôts ?","acceptedAnswer":{"@type":"Answer","text":"Non, il est calculé avant impôt. L’impôt dépend du régime (micro-foncier, réel, micro-BIC, LMNP au réel) et de votre tranche d’imposition : l’application Vizimmo compare ces régimes et affiche le cash-flow après impôt."}}]}</script>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="/"><img src="/assets/icon.png" alt="" width="32" height="32"><span>Vizimmo</span></a>
+    <nav><a href="/simulateur-rentabilite-locative/">Simulateur</a><a href="/articles/">Articles</a><a href="/#story">Fonctionnalités</a><a href="/#tarifs">Tarifs</a><a href="/#faq">FAQ</a></nav>
+  </div>
+</header>
+<main class="sim-page">
+<div class="sim">
+  <p class="sim-eyebrow">Simulateur gratuit · Sans inscription</p>
+  <h1>Simulateur de rentabilité locative</h1>
+  <p class="sim-lead">Prix, loyer, crédit : obtenez en quelques secondes le rendement brut, le rendement net et le cash-flow mensuel de votre investissement locatif. Les calculs sont ceux de l’application Vizimmo.</p>
+
+  <div class="sim-grid">
+    <form id="sim-form" class="sim-card" data-cash="no" novalidate>
+      <fieldset>
+        <legend>Le bien</legend>
+        <label>Prix d’achat (€)<input name="price" inputmode="decimal" value="150 000" required></label>
+        <label>Surface (m²)<input name="surface" inputmode="decimal" value="40" required></label>
+        <label>État
+          <select name="condition">
+            <option value="old" selected>Ancien (notaire ≈ 8 %)</option>
+            <option value="new">Neuf (notaire ≈ 2,5 %)</option>
+          </select>
+        </label>
+        <label>Travaux (€)<input name="works" inputmode="decimal" value="0"></label>
+      </fieldset>
+      <fieldset>
+        <legend>La location</legend>
+        <label>Loyer hors charges (€ / mois)<input name="rent" inputmode="decimal" value="650" required></label>
+        <label>Taxe foncière (€ / an)<input name="propertyTax" inputmode="decimal" value="700" placeholder="Inconnue : 1 mois de loyer"></label>
+        <label>Charges de copro non récupérables (€ / an)<input name="charges" inputmode="decimal" value="400"></label>
+      </fieldset>
+      <fieldset>
+        <legend>Le financement</legend>
+        <label class="sim-check"><input type="checkbox" name="cash"> Achat comptant, sans crédit</label>
+        <label class="loan-field">Apport (€)<input name="downPayment" inputmode="decimal" value="15 000"></label>
+        <label class="loan-field">Taux du crédit (%)<input name="rate" inputmode="decimal" value="3,5"></label>
+        <label class="loan-field">Durée (années)<input name="years" inputmode="numeric" value="20"></label>
+      </fieldset>
+      <button type="submit" class="sim-submit">Calculer</button>
+    </form>
+
+    <section id="sim-results" class="sim-card sim-results" data-state="empty" aria-live="polite">
+      <p class="sim-empty">Renseignez au moins le prix, la surface et le loyer.</p>
+      <div class="sim-ready">
+        <h2>Résultat</h2>
+        <div class="sim-kpis">
+          <div><span class="k">Rendement brut</span><strong id="r-gross">–</strong></div>
+          <div><span class="k">Rendement net</span><strong id="r-net">–</strong></div>
+          <div class="wide"><span class="k">Cash-flow</span><strong id="r-cashflow">–</strong><span class="n" id="r-cashflow-note"></span></div>
+        </div>
+        <table class="sim-table">
+          <tr><th>Loyer encaissé (vacance déduite)</th><td id="d-rent"></td></tr>
+          <tr><th>Charges, taxe, assurance, entretien</th><td id="d-expenses"></td></tr>
+          <tr><th>Crédit et assurance emprunteur</th><td id="d-loan"></td></tr>
+          <tr class="sep"><th>Coût total de l’opération</th><td id="d-cost"></td></tr>
+          <tr><th>dont frais de notaire</th><td id="d-notary"></td></tr>
+          <tr><th>Montant emprunté</th><td id="d-principal"></td></tr>
+          <tr><th>Prix au m²</th><td id="d-sqm"></td></tr>
+        </table>
+        <details class="sim-assumptions"><summary>Hypothèses utilisées</summary><ul id="r-assumptions"></ul></details>
+
+        <div class="sim-app">
+          <p class="sim-app-title">Allez plus loin avec l’application</p>
+          <ul>
+            <li>Le <strong>prix comparé aux ventes réelles</strong> du quartier (DVF)</li>
+            <li>Le <strong>loyer de marché</strong> et le DPE retrouvés à partir de l’adresse</li>
+            <li>Un <strong>score sur 100</strong> expliqué critère par critère</li>
+            <li>La <strong>fiscalité</strong> : LMNP, micro-foncier, réel, et le cash-flow après impôt</li>
+          </ul>
+          <div class="sim-badges"><a href="https://apps.apple.com/fr/app/id6826540012"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.8-3.5.8-.7 0-1.8-.8-3-.8-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.6zM14.2 5.6c.6-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.1 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></svg>Télécharger sur l’App Store</a><a href="https://play.google.com/store/apps/details?id=fr.vizimmo.app"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M4.2 2.3c-.3.3-.5.8-.5 1.4v16.6c0 .6.2 1.1.5 1.4l.1.1 9.3-9.3v-.2L4.3 2.2l-.1.1zm12.5 12.6-3.1-3.1v-.2l3.1-3.1.1.1 3.7 2.1c1 .6 1 1.6 0 2.2l-3.7 2.1-.1-.1zm.1-.1L13.6 12l-9.4 9.7c.4.4.9.4 1.6.1l11-6.3M16.8 9.2 5.8 2.9c-.7-.4-1.2-.3-1.6.1l9.4 9.4 3.2-3.2z"/></svg>Disponible sur Google Play</a></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <article class="sim-guide">
+    <h2>Comment calculer la rentabilité d’un investissement locatif ?</h2>
+    <p>Trois chiffres suffisent pour juger un bien : le rendement brut, le rendement net et le cash-flow. Chacun répond à une question différente.</p>
+
+    <h3>Le rendement brut</h3>
+    <p><strong>Rendement brut = loyer annuel ÷ prix d’achat × 100.</strong> Un studio acheté 100 000 € et loué 500 € par mois rapporte 6 000 € par an, soit 6 % brut. C’est le chiffre affiché dans les annonces, mais il ignore les frais et les charges : il sert seulement à comparer rapidement deux biens.</p>
+
+    <h3>Le rendement net</h3>
+    <p><strong>Rendement net = (loyers encaissés − charges) ÷ coût total × 100.</strong> Les loyers tiennent compte de la vacance locative. Les charges regroupent la taxe foncière, les charges de copropriété non récupérables, l’assurance propriétaire non occupant (PNO), l’entretien et la gestion éventuelle. Le coût total ajoute au prix les frais de notaire et les travaux. L’écart avec le brut est souvent de 1 à 2 points.</p>
+
+    <h3>Le cash-flow</h3>
+    <p><strong>Cash-flow = loyers encaissés − charges − mensualité du crédit.</strong> C’est ce qui reste (ou ce qu’il faut ajouter) chaque mois. Un cash-flow négatif n’est pas forcément un mauvais investissement : c’est un effort d’épargne qui finance un patrimoine. Mais il doit rester compatible avec votre budget.</p>
+
+    <h2>Les coûts qu’on oublie souvent</h2>
+    <ul>
+      <li><strong>La taxe foncière</strong> : souvent l’équivalent d’un mois de loyer, parfois davantage.</li>
+      <li><strong>Les charges de copropriété non récupérables</strong> : la part que vous ne pouvez pas refacturer au locataire.</li>
+      <li><strong>La vacance locative</strong> : un mois sans locataire par an fait perdre plus de 8 % des loyers.</li>
+      <li><strong>L’entretien</strong> : prévoir environ 5 % des loyers pour les réparations.</li>
+      <li><strong>L’assurance PNO</strong> et, à crédit, l’assurance emprunteur et les frais de dossier.</li>
+    </ul>
+
+    <h2>Et la fiscalité ?</h2>
+    <p>L’impôt change beaucoup le résultat final. En location nue, les loyers relèvent des revenus fonciers (micro-foncier ou régime réel). En meublé, ils relèvent des BIC (micro-BIC ou LMNP au réel, où l’amortissement réduit souvent l’impôt à zéro pendant plusieurs années). L’application Vizimmo compare ces régimes selon les règles 2026 et retient le plus avantageux. Ces calculs restent simplifiés et ne remplacent pas un conseil fiscal.</p>
+
+    <h2>Questions fréquentes</h2>
+        <details><summary>Ce simulateur de rentabilité locative est-il gratuit ?</summary><p>Oui, sans inscription. Les calculs sont faits dans votre navigateur : aucune donnée n’est envoyée. Pour une analyse complète à partir d’une adresse (ventes du quartier, loyer de marché, DPE, fiscalité), utilisez l’application Vizimmo, gratuite sur iPhone et Android.</p></details>
+    <details><summary>Quelle différence entre rendement brut et rendement net ?</summary><p>Le rendement brut divise le loyer annuel par le prix d’achat. Le rendement net retire les charges (taxe foncière, copropriété, assurance, entretien, vacance) et divise par le coût total, frais de notaire et travaux compris. C’est le net qui reflète ce que le bien rapporte vraiment.</p></details>
+    <details><summary>Quelles hypothèses le simulateur utilise-t-il ?</summary><p>Frais de notaire de 8 % dans l’ancien et 2,5 % dans le neuf, un mois de vacance par an, 5 % des loyers pour l’entretien, 150 € par an d’assurance PNO, et à crédit une assurance emprunteur de 0,30 % par an et des frais de dossier et de garantie de 1,5 % du prêt. Le détail s’affiche sous le résultat.</p></details>
+    <details><summary>Le cash-flow affiché tient-il compte des impôts ?</summary><p>Non, il est calculé avant impôt. L’impôt dépend du régime (micro-foncier, réel, micro-BIC, LMNP au réel) et de votre tranche d’imposition : l’application Vizimmo compare ces régimes et affiche le cash-flow après impôt.</p></details>
+  </article>
+</div>
+
+</main>
+<footer>
+  <p>Vizimmo · <a href="mailto:contact@vizimmo.fr">contact@vizimmo.fr</a></p>
+  <p>Calculateurs gratuits : <a href="/simulateur-rentabilite-locative/">rentabilité locative</a> · <a href="/capacite-emprunt/">capacité d’emprunt</a></p>
+  <p><a href="/cgu/#mentions-legales">Mentions légales</a> · <a href="/cgu/">CGU</a> · <a href="/confidentialite/">Confidentialité</a> · <a href="/suppression-compte/">Supprimer mon compte</a></p>
+</footer>
+</body>
+</html>
